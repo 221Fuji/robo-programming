@@ -1,4 +1,5 @@
 # ---- Unity (プロジェクトがサブフォルダにあっても効くよう **/ で指定) ----
+# ベース: https://github.com/github/gitignore/blob/main/Unity.gitignore
 **/[Ll]ibrary/
 **/[Tt]emp/
 **/[Oo]bj/
@@ -6,22 +7,62 @@
 **/[Bb]uilds/
 **/[Ll]ogs/
 **/[Uu]ser[Ss]ettings/
-**/[Mm]emoryCaptures/
+**/[Mm]emory[Cc]aptures/
 **/[Rr]ecordings/
+**/.utmp/
+**/UIElementsSchema/
+**/ServerData/
+*.log
 
-# Asset Store Tools / Addressables
+# Unity 自動生成 (Assets 配下)
 **/[Aa]ssets/AssetStoreTools*
-**/[Aa]ssets/AddressableAssetsData/*/*.bin*
+**/[Aa]ssets/Plugins/Editor/JetBrains*
+**/[Aa]ssets/_Recovery/
+**/[Aa]ssets/_Recovery.meta
+**/[Aa]ssets/[Ss]ceneDependencyCache*
+**/[Aa]ssets/InitTestScene*.unity
+**/[Aa]ssets/InitTestScene*.unity.meta
+**/[Aa]ssets/AddressableAssetsData/*/addressables_content_state.bin
+**/[Aa]ssets/AddressableAssetsData/*/addressables_content_state.bin.meta
+**/[Aa]ssets/AddressableAssetsData/link.xml
+**/[Aa]ssets/AddressableAssetsData/link.xml.meta
+**/[Aa]ssets/Addressables_Temp/
+**/[Aa]ssets/Addressables_Temp.meta
+**/[Aa]ssets/StreamingAssets/aa/
 **/[Aa]ssets/StreamingAssets/aa.meta
-**/[Aa]ssets/StreamingAssets/aa/*
 
-# Visual Studio / Rider / VS Code
+# Unity ビルド出力
+**/*_BackUpThisFolder_ButDontShipItWithYourGame/
+**/*_BurstDebugInformation_DoNotShip/
+*.apk
+*.aab
+*.obb
+*.unitypackage
+*.unitypackage.meta
+*.app
+crashlytics-build.properties
+
+# Unity メタ・クラッシュ関連
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+.dirstamp
+mono_crash.*
+tmpinst-dir.stamp
+
+# ---- Visual Studio / Rider / VS Code ----
 .vs/
 .idea/
 .vscode/
+.vsconfig
+.gradle/
+ExportedObj/
+.consulo/
 *.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 *.tmp
 *.user
@@ -33,19 +74,7 @@
 *.mdb
 *.opendb
 *.VC.db
-*.pidb.meta
-*.pdb.meta
-*.mdb.meta
-sysinfo.txt
-ExportedObj/
-.consulo/
-
-# Unity build output
-*.apk
-*.aab
-*.unitypackage
-*.app
-crashlytics-build.properties
+*.DotSettings.user
 
 # ---- OS ----
 .DS_Store
