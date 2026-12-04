@@ -10,8 +10,11 @@ Unity で1日で作る「Scratch式ブロックプログラミングでロボッ
 /                                   このリポジトリのルート
 ├── CLAUDE.md                       このファイル
 ├── ロボットプログラミング_企画書と作業フロー.md   仕様・作業フロー（正）
+├── ArtSource/                      Aseprite 原本（.aseprite）。Unity には取り込まない
 └── RoboProgramming/                Unity プロジェクト（当日作成。名前は仮）
     └── Assets/
+        ├── Art/Resources/Art/      書き出した PNG/JSON。Robots, Projectiles, Fx, Blocks, UI, Stages, Title（企画書 §12.3）
+        ├── Editor/                 AssetPostprocessor、UI 階層生成などのエディタ拡張
         ├── Scenes/Main.unity       1シーン構成。これ以外のシーンは作らない
         ├── Scripts/
         │   ├── Flow/               GameFlow, RunState, パネル切替
@@ -91,6 +94,22 @@ enum WeaponType { Blade, Gun, Missile }
 - ドラッグ中は最前面の DragLayer Canvas に移す。
 - ネストしたレイアウトを再構築したら `LayoutRebuilder.ForceRebuildLayoutImmediate` を呼ぶ。
 - 読み取り専用モード（敵コード閲覧）は、同じビューでドラッグとドロップダウンを無効化するだけ。
+
+## 解像度・アートの規約（企画書 §4.1 / §11 / §12 と同一）
+
+- 基本解像度 **640×360**、整数倍表示（1080p で ×3）。**PPU 16**（1ユニット = 16px = ゲーム内 1マス）。
+- ワールドは Pixel Perfect Camera（Reference 640×360、Assets PPU 16、Crop Frame X/Y、Upscale RT）。UI Canvas は Constant Pixel Size で `scaleFactor = floor(Screen.height / 360)` をコードで設定。
+- **アートは Inspector で割り当てない。** `Assets/Art/Resources/Art/<Category>/<name>.png`（＋隣接 `<name>.json`）を `ArtLoader` が名前で読む。無ければ白い四角で代替し、`[Art] missing: <name>` を Console に出す。
+- 命名規則がメタデータ:
+  - `_9s4` / `_9s8` 末尾 → 9スライス、border 4px / 8px を `Sprite.Create` に渡す。UI では `Image.type = Sliced`
+  - `Robots/` `Stages/` と `Fx/`（`fx_hit`, `fx_explosion_s` を除く）→ ピボット下中央。それ以外は中央
+  - 隣に `.json`（Aseprite Export Sprite Sheet, Array, Tags オン）→ アニメーション。`frames[].frame` / `frames[].duration` / `meta.frameTags` を読む
+- アニメは **Animator を使わず** `SpriteAnimator` でタグ名再生（`Play("walk", loop, reverse)`、`SetFrame("jump", i)`）。ループ可否とイベントフレームはコードの定数表で持つ（例: `weapon_blade` の当たり判定は `attack` の 2 フレーム目、0始まり）。
+- ロボは 48×48 キャンバス、右向きで描かれる。左向きは `flipX`。本体と武器は同キャンバス・同ピボットで重ねるだけ（オフセット計算をしない）。敵は `robot_body_e01`〜`e05`（パレット違い、タグ同一）、ボスは `robot_boss`（64×64）か本体の ×2 表示。
+- ブロック形状と UI フレームは白で描かれている。色は `Image.color` で乗せる。カテゴリ色: 制御 `#FFAB19`、動き `#4C97FF`、攻撃 `#E64A5A`、センサー `#5CB1D6`、変数 `#FF8C1A`、ハット `#FFBF00`。ブロック行の高さ 16px、C字腕幅 12px、継ぎ目重なり 2px。
+- 戦闘画面: 地面ラインは下端から 64px、上 24px に HP バー、下 72px に半透明の帯。足場 1 段 = 32px。
+- `AssetPostprocessor` で `Assets/Art/` 配下のテクスチャを Point / Compression None / Full Rect に自動設定する。
+- TMP フォントは DotGothic16、Render Mode RASTER、Sampling 16。使用文字は全文言から txt を生成して Font Asset Creator に渡す。
 
 ## コーディング規約
 
