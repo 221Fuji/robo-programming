@@ -107,7 +107,7 @@ enum WeaponType { Blade, Gun, Missile }
 - アニメは **Animator を使わず** `SpriteAnimator` でタグ名再生（`Play("walk", loop, reverse)`、`SetFrame("jump", i)`）。ループ可否とイベントフレームはコードの定数表で持つ（例: `weapon_blade` の当たり判定は `attack` の 2 フレーム目、0始まり）。
 - ロボは 48×48 キャンバス、右向きで描かれる。左向きは `flipX`。本体と武器は同キャンバス・同ピボットで重ねるだけ（オフセット計算をしない）。敵は `robot_body_e01`〜`e05`（パレット違い、タグ同一）、ボスは `robot_boss`（64×64）か本体の ×2 表示。
 - ブロック形状と UI フレームは白で描かれている。色は `Image.color` で乗せる。カテゴリ色: 制御 `#FFAB19`、動き `#4C97FF`、攻撃 `#E64A5A`、センサー `#5CB1D6`、変数 `#FF8C1A`、ハット `#FFBF00`。ブロック行の高さ 16px、C字腕幅 12px、継ぎ目重なり 2px。
-- 戦闘画面: 地面ラインは下端から 64px、上 24px に HP バー、下 72px に半透明の帯。足場 1 段 = 32px。
+- 戦闘画面: 地面ラインは下端から 80px、上 24px に HP バー、下 64px に半透明の帯（地面の上 16px が見える）。足場 1 段 = 32px。
 - `AssetPostprocessor` で `Assets/Art/` 配下のテクスチャを Point / Compression None / Full Rect に自動設定する。
 - TMP フォントは DotGothic16、Render Mode RASTER、Sampling 16。使用文字は全文言から txt を生成して Font Asset Creator に渡す。
 
